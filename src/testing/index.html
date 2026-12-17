@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMX TV Testing — SENOJ Media X | Your story, my story, our stories.</title>
+<meta name="description" content="Test SMX TV from SENOJ Media X. Android download and Apple web launch, straight from the corporate site.">
+<meta name="theme-color" content="#ED1C24">
+<style>
+:root{--brand-red:#ED1C24;--brand-black:#0b0b0c;--senoj-gold:#D4AF37;--ink:#141416;--muted:#6a6a72}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+header{background:var(--brand-black);color:#fff;padding:40px;border-bottom:3px solid var(--brand-red)}
+header h1{font-weight:200;letter-spacing:5px;text-transform:uppercase;font-size:1.4rem;margin:0 0 8px}
+header h1 span{color:var(--brand-red)}
+header p{color:#cfcfd4;max-width:720px;line-height:1.7;margin:0}
+header p em{color:var(--senoj-gold)}
+main{max-width:860px;margin:0 auto;padding:40px}
+.card{border:1px solid #eee;border-left:3px solid var(--senoj-gold);border-radius:6px;padding:24px;margin-bottom:20px}
+.card.recommended{border:2px solid var(--brand-red);box-shadow:0 6px 24px rgba(237,28,36,.15)}
+.card h2{margin:0 0 4px;font-size:1.2rem;letter-spacing:1px}
+.card h2 span{color:var(--brand-red);font-size:.7rem;letter-spacing:3px;display:block;margin-bottom:6px}
+.card p,.card li{color:var(--muted);line-height:1.7;font-size:.92rem}
+.ver{font-size:.75rem;letter-spacing:2px;color:var(--senoj-gold);margin:10px 0 14px}
+.btn{display:inline-block;background:var(--brand-red);color:#fff;font-weight:800;letter-spacing:2px;padding:14px 24px;border-radius:4px;text-decoration:none;font-size:.85rem}
+.btn:hover{background:var(--brand-black)}
+.flag{font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:12px}
+h2.section{font-weight:200;letter-spacing:5px;text-transform:uppercase;font-size:1rem;color:var(--brand-red);border-bottom:2px solid var(--brand-red);padding-bottom:12px;margin:36px 0 18px}
+label{display:block;font-weight:700;font-size:.85rem;letter-spacing:1px;margin:16px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:4px;font:inherit;font-size:.95rem}
+textarea{min-height:110px}
+.sendrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn.secondary{background:var(--brand-black)}
+#thanks{display:none;background:#0b0b0c;color:#fff;border-left:3px solid var(--senoj-gold);border-radius:6px;padding:22px;margin-top:22px;line-height:1.7}
+#thanks strong{color:var(--senoj-gold);letter-spacing:2px}
+.note{font-size:.85rem;color:var(--muted);line-height:1.7;margin-top:14px}
+footer{background:var(--brand-black);color:#9a9aa2;text-align:center;padding:26px;font-size:.8rem;letter-spacing:1px}
+footer a{color:var(--senoj-gold)}
+</style>
+</head>
+<body>
+<header>
+<h1><span>SENOJ</span> Media X — SMX TV Testing</h1>
+<p>Thank you for testing SMX TV. Find your phone below, download or launch, then tell us how it ran. <em>Your story, my story, our stories.</em></p>
+</header>
+<main>
+<div class="card" id="android-card">
+<h2><span>ANDROID</span>SMX TV for Android</h2>
+<p>Download the testing build straight from SENOJ Media X — no app store needed.</p>
+<div class="ver">VERSION 1.1.0 &middot; TESTING BUILD &middot; 56 MB</div>
+<a class="btn" href="/apps/smx-tv-1.1.0-testing.apk" download>DOWNLOAD FOR ANDROID</a>
+<ol>
+<li>Tap Download. When prompted, allow your browser to <strong>install unknown apps</strong>.</li>
+<li>If you have an older SMX TV on your phone, <strong>uninstall it first</strong>, then install this build.</li>
+<li>Open the downloaded file, tap <strong>Install</strong>, then launch SMX TV from your home screen.</li>
+<li>Tap play, try fullscreen, switch channels — then send your results below.</li>
+</ol>
+</div>
+
+<div class="card" id="apple-card">
+<h2><span>APPLE / iPHONE / iPAD</span>SMX TV on the Web</h2>
+<p>On Apple devices SMX TV launches right in your browser — there is no iOS download in this testing round, and we will not pretend otherwise.</p>
+<div class="ver">WEB LAUNCH &middot; NO DOWNLOAD &middot; NO ACCOUNT</div>
+<a class="btn" href="/apps/smx-tv/">LAUNCH SMX TV</a>
+<ol>
+<li>Tap Launch SMX TV. It opens ready to play.</li>
+<li>To keep it like an app: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
+<li>Tap play, try fullscreen, switch channels — then send your results below.</li>
+</ol>
+</div>
+
+<h2 class="section">Tell Us How It Ran</h2>
+<p class="note">Your results go straight to SENOJ Media X. Fill this in, then tap <strong>Email my results</strong> or <strong>Text my results</strong> — your own email or text app opens with everything filled in, and you press send there. Nothing is submitted from this page itself.</p>
+<form id="feedback">
+<label for="name">Your name</label>
+<input id="name" name="name" autocomplete="name" placeholder="e.g. Wanda">
+<label for="device">Your phone and system</label>
+<select id="device" name="device">
+<option>Apple iPhone</option>
+<option>Apple iPad</option>
+<option>Android phone</option>
+<option>Android tablet</option>
+<option>Other</option>
+</select>
+<label for="result">How did it run?</label>
+<select id="result" name="result">
+<option>Played fine — no freeze</option>
+<option>Froze or crashed</option>
+<option>Fullscreen problem</option>
+<option>Sound problem</option>
+<option>Would not install / would not launch</option>
+<option>Something else</option>
+</select>
+<label for="details">What happened? What worked, what did not?</label>
+<textarea id="details" name="details" placeholder="Tell us what you tapped and what you saw."></textarea>
+<div class="sendrow">
+<button class="btn" type="button" id="send-email">EMAIL MY RESULTS</button>
+<button class="btn secondary" type="button" id="send-text">TEXT MY RESULTS</button>
+</div>
+</form>
+<div id="thanks" role="status">
+<strong>THANK YOU.</strong><br>
+Thank you for testing SMX TV and for sending your results to SENOJ Media X. Every report helps us fix it, sharpen it, and get it ready for everybody. Your story, my story, our stories.
+</div>
+<p class="note"><a href="/apps/">All SENOJ Media X apps</a> &middot; <a href="/">Back to SENOJ Media X</a></p>
+</main>
+<footer>SENOJ MEDIA X<br>Your story, my story, our stories.</footer>
+<script>
+// FEEDBACK-LOGIC-START
+function buildFeedback(name, device, result, details) {
+  var subject = 'SMX TV testing results — ' + (name || 'Tester') + ' (' + device + ')';
+  var body = 'SMX TV testing results\n' +
+    'Name: ' + (name || '(not given)') + '\n' +
+    'Phone / system: ' + device + '\n' +
+    'Result: ' + result + '\n' +
+    'Details: ' + (details || '(none)') + '\n' +
+    'Sent from the SENOJ Media X testing page.';
+  return {
+    subject: subject,
+    body: body,
+    mailto: 'mailto:coreyjones11.cj@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body),
+    sms: 'sms:+13345447431?&body=' + encodeURIComponent(subject + '\n' + body)
+  };
+}
+// FEEDBACK-LOGIC-END
+(function () {
+  var ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) document.getElementById('android-card').classList.add('recommended');
+  if (/iPhone|iPad|iPod/i.test(ua)) document.getElementById('apple-card').classList.add('recommended');
+  function go(kind) {
+    var f = buildFeedback(
+      document.getElementById('name').value.trim(),
+      document.getElementById('device').value,
+      document.getElementById('result').value,
+      document.getElementById('details').value.trim()
+    );
+    document.getElementById('thanks').style.display = 'block';
+    window.location.href = (kind === 'sms') ? f.sms : f.mailto;
+  }
+  document.getElementById('send-email').addEventListener('click', function () { go('email'); });
+  document.getElementById('send-text').addEventListener('click', function () { go('sms'); });
+})();
+</script>
+</body>
+</html>
