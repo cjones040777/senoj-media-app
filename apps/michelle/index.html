@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Michelle — Work Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f4f2; --surface:#ffffff; --surface2:#ececea; --ink:#141414; --muted:#5c5c58;
+    --line:#d9d9d4; --red:#ED1C24; --red-dark:#b90f16; --gold:#c9a227; --teal:#0f766e;
+    --chip:#141414; --chip-ink:#fff; --shadow:0 10px 30px rgba(0,0,0,.08);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e0e0e; --surface:#171717; --surface2:#1f1f1f; --ink:#f2f2ee; --muted:#a8a8a2;
+      --line:#2c2c2c; --chip:#f2f2ee; --chip-ink:#111; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+  button,[role="button"],a.chipbtn,select,input{ min-height:44px }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 56px}
+  /* header band */
+  .band{background:#0b0b0b;color:#fff;border-bottom:4px solid var(--red)}
+  .band-in{max-width:1120px;margin:0 auto;padding:28px 18px 22px}
+  .topline{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#c9c9c4}
+  .topline b{color:#fff}
+  .live{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(237,28,36,.22)}
+  h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(3.2rem,9vw,6.2rem);line-height:.88;letter-spacing:.01em;margin:14px 0 6px;text-transform:uppercase;font-weight:700}
+  h1 .x{color:var(--red)}
+  .tagline{font-family:"Barlow Condensed",sans-serif;font-size:clamp(1.25rem,3vw,1.7rem);font-weight:500;color:#e8e8e2;max-width:720px;line-height:1.15}
+  .slogan{margin-top:10px;font-style:italic;color:var(--gold);font-size:1.02rem}
+  .hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:18px;margin-top:22px}
+  @media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+  .hero-card{background:#171717;border:1px solid #2b2b2b;border-radius:var(--radius);padding:18px}
+  .hero-card h2{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:1.15rem;margin:0 0 8px;color:#fff}
+  .hero-card p{margin:0;color:#cfcfc9;font-size:.97rem}
+  .hero-card ul{margin:10px 0 0;padding-left:18px;color:#cfcfc9;font-size:.95rem}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:#171717;border:1px solid #2b2b2b;border-radius:var(--radius);padding:14px}
+  .stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:2rem;line-height:1;color:#fff}
+  .stat span{font-size:.82rem;color:#bdbdb6;text-transform:uppercase;letter-spacing:.05em}
+  .stat em{display:block;font-style:normal;font-size:.85rem;color:#9d9d97;margin-top:4px;text-transform:none;letter-spacing:0}
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+  .nav-in{max-width:1120px;margin:0 auto;padding:0 18px;display:flex;gap:8px;flex-wrap:wrap}
+  .nav-in a{text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);display:inline-flex;align-items:center;min-height:44px}
+  .nav-in a:hover{border-color:var(--red);color:var(--red)}
+  section{padding-top:34px;scroll-margin-top:84px}
+  @media(max-width:700px){ section{scroll-margin-top:186px} .drow{scroll-margin-top:186px} }
+  .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:6px}
+  h2.sec{font-family:"Barlow Condensed",sans-serif;font-size:clamp(1.9rem,5vw,2.6rem);text-transform:uppercase;line-height:1;margin:0}
+  h2.sec i{font-style:normal;color:var(--red)}
+  .sec-sub{color:var(--muted);max-width:680px;margin:4px 0 14px}
+  /* controls */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+  .search{flex:1 1 240px;display:flex}
+  .search input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem}
+  .chipbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+  .chipbtn[aria-pressed="true"]{background:var(--chip);color:var(--chip-ink);border-color:var(--chip)}
+  .chipbtn.red[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 4px;font-size:1.08rem;line-height:1.25}
+  .card p{margin:0;color:var(--muted);font-size:.94rem}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .pill{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:var(--muted)}
+  .pill.hot{border-color:var(--red);color:var(--red);font-weight:600}
+  .pill.gold{border-color:var(--gold);color:#8a6d14}
+  @media (prefers-color-scheme: dark){ .pill.gold{color:var(--gold)} }
+  .card .foot{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.88rem}
+  .card .foot b{font-weight:700}
+  /* priority list */
+  .prio{display:grid;gap:10px}
+  .prow{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  @media(max-width:600px){.prow{grid-template-columns:40px 1fr}.prow .when{grid-column:2}}
+  .num{font-family:"Barlow Condensed",sans-serif;font-size:1.9rem;font-weight:700;color:var(--red);line-height:1}
+  .prow h3{margin:0 0 3px;font-size:1.05rem}
+  .prow p{margin:0;color:var(--muted);font-size:.94rem}
+  .when{font-family:"IBM Plex Mono",monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line);padding:6px 9px;border-radius:999px;white-space:nowrap}
+  .when.hot{border-color:var(--red);color:var(--red)}
+  /* timeline */
+  .timeline{border-left:3px solid var(--line);margin-left:8px;padding-left:20px;display:grid;gap:14px}
+  .titem{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow)}
+  .titem::before{content:"";position:absolute;left:-27px;top:20px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+  .titem time{font-family:"IBM Plex Mono",monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--red);font-weight:600}
+  .titem h3{margin:3px 0 4px;font-size:1.05rem}
+  .titem p{margin:0;color:var(--muted);font-size:.94rem}
+  /* links */
+  .linkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:700px){.linkgrid{grid-template-columns:1fr}}
+  .linkrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;text-decoration:none;box-shadow:var(--shadow);min-height:56px}
+  .linkrow:hover{border-color:var(--red)}
+  .linkrow b{display:block;font-size:1rem;line-height:1.25}
+  .linkrow small{display:block;color:var(--muted);font-size:.86rem}
+  .linkrow .arr{color:var(--red);font-weight:700;font-size:1.15rem;flex:none}
+  .drow{scroll-margin-top:80px}
+  /* directory table-like */
+  .dir{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.dir{grid-template-columns:1fr}}
+  .drow{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .drow h3{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:1.45rem;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+  .drow .lead{font-weight:700;color:var(--red);font-size:.9rem;margin:3px 0 6px}
+  .drow p{margin:0;color:var(--muted);font-size:.94rem}
+  .drow .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+  /* team */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:900px){.team{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.team{grid-template-columns:1fr}}
+  .person{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px}
+  .person b{display:block;font-size:1.02rem}
+  .person span{color:var(--red);font-weight:600;font-size:.88rem}
+  .person p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+  /* brief builder */
+  .brief{background:#0b0b0b;color:#f2f2ee;border-radius:18px;padding:20px;border-top:4px solid var(--gold)}
+  .brief h2{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.8rem;margin:0 0 4px}
+  .brief p{color:#c9c9c4;margin:0 0 14px}
+  .brief-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .brief-items .chipbtn{background:#1c1c1c;color:#eee;border-color:#333}
+  .brief-items .chipbtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#111}
+  textarea{width:100%;min-height:170px;background:#151515;color:#f2f2ee;border:1px solid #333;border-radius:12px;padding:14px;font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.55;resize:vertical}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;border:1px solid transparent;min-height:44px}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-ghost{background:transparent;color:#fff;border-color:#444}
+  .statusline{font-size:.9rem;color:var(--gold);min-height:1.4em;margin-top:8px}
+  .empty{display:none;background:var(--surface2);border-radius:var(--radius);padding:18px;color:var(--muted);text-align:center}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="band-in">
+    <div class="topline">
+      <span class="live"><span class="dot" aria-hidden="true"></span> Work hub · Snapshot <b>Tue, Nov 10, 2026</b></span>
+      <span>Montgomery, AL · America/Chicago</span>
+    </div>
+    <h1>Michelle<span class="x">.</span></h1>
+    <p class="tagline">Chief of staff to Corey Lamont Jones. Interface, compliance firewall, and the voice that runs the day-to-day for SENOJ Media X.</p>
+    <p class="slogan">“Your story, my story, our stories.” — SENOJ Media X</p>
+
+    <div class="hero-grid">
+      <div class="hero-card">
+        <h2>What Michelle is</h2>
+        <p>Michelle is the Michelle Ascension AI Workflow Management System (MAAIWM) — the layer between a request and execution. She started as a pearl and became a diamond: one of the locked SENOJ properties in her own right.</p>
+        <ul>
+          <li><b>Compliance firewall</b> — the Master Company Bible is the Tier-Zero source of truth; spelling, names, and counts stay exact.</li>
+          <li><b>Division lead</b> — Market Ingestion &amp; Syndication.</li>
+          <li><b>Pearl interface</b> — Michelle is the voice-first interface for Diamond Pro OS and the Pearl Vision System.</li>
+          <li><b>Operator</b> — runs all SENOJ Media X social media, the daily Substack, research, drafts, and follow-through across every lane.</li>
+        </ul>
+      </div>
+      <div class="stats" aria-label="Key numbers">
+        <div class="stat"><b>32</b><span>Properties</span><em>Official locked count</em></div>
+        <div class="stat"><b>321</b><span>Tracks</span><em>CoJo Music catalog · SMX-DF-001→321</em></div>
+        <div class="stat"><b>101–105</b><span>SMX TV</span><em>Channels live Oct 30, 2026</em></div>
+        <div class="stat"><b>551313942</b><span>BMI Writer Acct</span><em>Accepted Nov 10, 2026</em></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Hub sections">
+  <div class="nav-in">
+    <a href="#now">Now</a>
+    <a href="#tools">Tools</a>
+    <a href="#updates">Updates</a>
+    <a href="#links">SENOJ Links</a>
+    <a href="#senoj">SENOJ Directory</a>
+    <a href="#team">Team Lanes</a>
+    <a href="#brief">Day Brief</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- NOW -->
+  <section id="now">
+    <div class="sec-head"><h2 class="sec">Needs attention <i>now</i></h2></div>
+    <p class="sec-sub">Open loops pulled from the current record — newest and most time-sensitive first. Nothing here is marked done until it is verified done.</p>
+    <div class="prio">
+      <article class="prow">
+        <div class="num">01</div>
+        <div>
+          <h3>Embassy Suites interview — find out why, and reschedule</h3>
+          <p>The Thu Nov 12, 9:15 AM interview at 300 Tallapoosa St (with the hiring manager and Ryan Stanford) was cancelled 38 minutes after booking, “due to unforeseen circumstances.” HR route: the hotel’s main number, <b>334-269-5055</b> — ask for HR. Reference <b>#032153</b>.</p>
+        </div>
+        <span class="when hot">Ordered today</span>
+      </article>
+      <article class="prow">
+        <div class="num">02</div>
+        <div>
+          <h3>BMI — finish Online Services sign-up, watch for the IPI</h3>
+          <p>Writer membership was <b>accepted Nov 10, 2026</b> — Writer Account 551313942, agreement Jul 1, 2026 – Sep 30, 2028, territory: The World. Next: Corey signs up for BMI Online Services; the IPI number appears there within 5 business days. Then works registration for the 321-track catalog begins.</p>
+        </div>
+        <span class="when">This week</span>
+      </article>
+      <article class="prow">
+        <div class="num">03</div>
+        <div>
+          <h3>EIN — clock is running</h3>
+          <p>Form SS-4 was signed and faxed by Corey on Nov 4 (fresh sole-proprietor EIN in his own name). Expected in ~4 business days if a return fax number was on the form — otherwise the IRS mails the CP 575, which is slower. Still to confirm: whether the return fax number was included. The EIN unlocks the Verizon R4R $5,000 round (closes Nov 15, 2026), then the LLC filing.</p>
+        </div>
+        <span class="when hot">Watch ~Nov 10</span>
+      </article>
+      <article class="prow">
+        <div class="num">04</div>
+        <div>
+          <h3>Tour Builder — heart test in the browser</h3>
+          <p>v10 is live and verified, with the first-launch questionnaire, Team Builder, and pricing tools, and the Daniel demo untouched at 105 entries. The phone live-wrapper can’t open it — a fullstack experience has no public link — so the end-to-end heart test (download → print → send, built from the Daniel materials) runs in the phone browser.</p>
+        </div>
+        <span class="when">Next phase</span>
+      </article>
+      <article class="prow">
+        <div class="num">05</div>
+        <div>
+          <h3>Drafts waiting on Corey’s tap</h3>
+          <p>Six email drafts are intact in Drafts after their approval cards timed out (Serato, Predatory Plants, Ian Besanceney, and the Crucial / Bank Robber / Really Slow Motion sync follow-ups). The Montgomery library seed-giveaway ask — to reference@mccpl.lib.al.us, Juliette Hampton Morgan branch — is drafted and ready. The Ian approach still needs one answer: Daniel tour or ZAU?</p>
+        </div>
+        <span class="when">Awaiting tap</span>
+      </article>
+      <article class="prow">
+        <div class="num">06</div>
+        <div>
+          <h3>Legalization amounts — Corey’s call</h3>
+          <p>Sloane starts the legalization run (LLC filing, BMI publisher registration, copyright batch) once exact amounts are named: LLC $236 · copyrights $195 (three pitch tracks) · publisher $175 individual now vs. $250 corporate after the LLC. Nothing is paid or filed before that call.</p>
+        </div>
+        <span class="when">Decision</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools">
+    <div class="sec-head"><h2 class="sec">Her <i>tools</i></h2></div>
+    <p class="sec-sub">The kit Michelle works from every day — what each tool is for, and its current state. Search it, or narrow by job.</p>
+    <div class="controls" role="group" aria-label="Filter tools">
+      <label class="search"><span class="hidden">Search tools</span><input id="toolSearch" type="search" placeholder="Search tools — try “social”, “music”, “money”…" autocomplete="off"></label>
+      <button class="chipbtn red" data-tfilter="all" aria-pressed="true">All</button>
+      <button class="chipbtn red" data-tfilter="comms" aria-pressed="false">Comms</button>
+      <button class="chipbtn red" data-tfilter="files" aria-pressed="false">Files</button>
+      <button class="chipbtn red" data-tfilter="social" aria-pressed="false">Social</button>
+      <button class="chipbtn red" data-tfilter="music" aria-pressed="false">Music</button>
+      <button class="chipbtn red" data-tfilter="business" aria-pressed="false">Business</button>
+    </div>
+    <div class="grid" id="toolGrid">
+      <article class="card" data-cat="comms" data-text="gmail email inbox drafts sends zero typo verify">
+        <div class="meta"><span class="pill hot">Connected</span><span class="pill">Comms</span></div>
+        <h3>Gmail</h3><p>Search, read, draft, and send across Corey’s mail. Every outbound message is verified byte-for-byte — subject and body — before and after it sends.</p>
+        <div class="foot"><b>Standing rule:</b> zero typos, ever. Drafts wait for Corey’s tap unless he has ordered the send.</div>
+      </article>
+      <article class="card" data-cat="comms" data-text="google calendar schedule interviews reminders events">
+        <div class="meta"><span class="pill hot">Connected</span><span class="pill">Comms</span></div>
+        <h3>Google Calendar</h3><p>Interviews, deadlines, drops, and follow-ups. Grant closes, EIN timing, and tap-deadlines get placed where Corey will actually see them.</p>
+        <div class="foot"><b>On it now:</b> R4R close Nov 15 · Galaxy of Stars deadline Jan 31, 2027.</div>
+      </article>
+      <article class="card" data-cat="files" data-text="google drive files documents bible catalog sheets">
+        <div class="meta"><span class="pill hot">Connected</span><span class="pill">Files</span></div>
+        <h3>Google Drive &amp; Docs</h3><p>The working library: Master Company Bible, catalog files, pitch packets, tour books, and drafts. Source of truth is checked in Drive before anything is quoted from memory.</p>
+        <div class="foot"><b>Fidelity hold:</b> docs that misspell SENOJ Media X don’t merge until Corey rules.</div>
+      </article>
+      <article class="card" data-cat="social" data-text="instagram social posts reels followers senojmediax">
+        <div class="meta"><span class="pill hot">Connected</span><span class="pill">Social</span></div>
+        <h3>Instagram</h3><p>Posting, reels research, prospect spotting, and follower reporting for SENOJ Media X (~251 followers at last count). Michelle runs it and reports how reach translates into sponsorships.</p>
+        <div class="foot"><b>Watch:</b> Instagram Messages is not connected — the @starshipsync 2027-edition DM is drafted and blocked on that connect.</div>
+      </article>
+      <article class="card" data-cat="social" data-text="facebook threads social posts pages groups">
+        <div class="meta"><span class="pill hot">Connected</span><span class="pill">Social</span></div>
+        <h3>Facebook &amp; Threads</h3><p>Scheduled posts, page publishing, and thread follow-through. Posting authority was granted Oct 20, 2026: “Run it all — post and report weekly.”</p>
+        <div class="foot"><b>Cadence:</b> scheduled content out, weekly report back.</div>
+      </article>
+      <article class="card" data-cat="social" data-text="substack daily newsletter press releases promos marketing">
+        <div class="meta"><span class="pill gold">New · Nov 5</span><span class="pill">Social</span></div>
+        <h3>Substack — daily</h3><p>Corey’s Nov 5 order: a daily Substack, filtered from existing material — press releases, commercials, promos, and marketing materials first. Michelle controls it and runs the routine.</p>
+        <div class="foot"><b>Rule:</b> public-safe material only in public channels.</div>
+      </article>
+      <article class="card" data-cat="music" data-text="spotify soundcloud bandcamp darkfunky cojo music tracks catalog">
+        <div class="meta"><span class="pill hot">Connected</span><span class="pill">Music</span></div>
+        <h3>Spotify · SoundCloud · Bandcamp</h3><p>The CoJo Music catalog at work: 321 locked tracks, 49 public SoundCloud tracks under Darkfunky — everything stays up. Mastering standard on resume: highest fidelity, full scope.</p>
+        <div class="foot"><b>Spelling locked:</b> CoJo Music (never with a K) · Darkfunky (one word).</div>
+      </article>
+      <article class="card" data-cat="music" data-text="bmi songwriter publishing ipi works registration royalties">
+        <div class="meta"><span class="pill gold">Accepted Nov 10</span><span class="pill">Music</span></div>
+        <h3>BMI</h3><p>Songwriter affiliation — free, writer-only, Darkfunky AKA. Accepted Nov 10, 2026, so BMI affiliation may now be claimed in pitches. Next comes works registration for the 321.</p>
+        <div class="foot"><b>Account:</b> Writer 551313942 · Jul 1, 2026 – Sep 30, 2028 · The World.</div>
+      </article>
+      <article class="card" data-cat="business" data-text="github code apps tour builder senoj3d pipeline builds">
+        <div class="meta"><span class="pill hot">Connected</span><span class="pill">Business</span></div>
+        <h3>GitHub &amp; the build bench</h3><p>Where the experiences get built and checked: Tour Builder v10, the senoj3d photo-to-rigged-mesh pipeline, and the SENOJ sites Jax monitors daily.</p>
+        <div class="foot"><b>Language:</b> these are experiences, not apps (Corey, Oct 29).</div>
+      </article>
+      <article class="card" data-cat="business" data-text="stripe payments money subscriptions tour builder pricing tiers">
+        <div class="meta"><span class="pill">Business</span><span class="pill">Money</span></div>
+        <h3>Payments &amp; pricing tools</h3><p>Tour Builder’s five approved tiers — Club $19, Headliner $49, Stadium $149, Enterprise/Agency $299, Festival $499 a month; annual is a one-year commitment with 2 months free; 14-day trial on paid tiers.</p>
+        <div class="foot"><b>Hard line:</b> nothing is charged anywhere until a payment route exists and Corey says so.</div>
+      </article>
+      <article class="card" data-cat="business" data-text="research web search places maps verification grants sponsors">
+        <div class="meta"><span class="pill">Research</span><span class="pill">Business</span></div>
+        <h3>Research &amp; verification</h3><p>Targets are researched first and contact routes verified before anything is drafted or sent — the T Baldwin lesson: no verified route, no send. Local Montgomery / River Region targets go first in the sync push.</p>
+        <div class="foot"><b>Goal on file:</b> $100K sync-licensing revenue · $250K stretch.</div>
+      </article>
+      <article class="card" data-cat="comms" data-text="voice notes audio tts consistent voice plain language">
+        <div class="meta"><span class="pill">Voice</span><span class="pill">Comms</span></div>
+        <h3>Voice</h3><p>One consistent voice, always — an accent shift is a defect, and the note gets regenerated. When a technical step hits the knowledge wall, Michelle drops the jargon, explains it plain, and prefers audio over text.</p>
+        <div class="foot"><b>Direction of travel:</b> voice-first — teach through voice, not screens.</div>
+      </article>
+    </div>
+    <p class="empty" id="toolEmpty">No tool matches that search. Clear it and the full kit is back.</p>
+  </section>
+
+  <!-- UPDATES -->
+  <section id="updates">
+    <div class="sec-head"><h2 class="sec">Latest <i>updates</i></h2></div>
+    <p class="sec-sub">Verified movement, newest first — what actually landed, not what was planned.</p>
+    <div class="controls" role="group" aria-label="Filter updates">
+      <button class="chipbtn red" data-ufilter="all" aria-pressed="true">All</button>
+      <button class="chipbtn red" data-ufilter="music" aria-pressed="false">Music &amp; rights</button>
+      <button class="chipbtn red" data-ufilter="company" aria-pressed="false">Company</button>
+      <button class="chipbtn red" data-ufilter="product" aria-pressed="false">Products</button>
+      <button class="chipbtn red" data-ufilter="outreach" aria-pressed="false">Outreach</button>
+    </div>
+    <div class="timeline" id="timeline">
+      <article class="titem" data-ucat="music"><time>Nov 10, 2026</time><h3>BMI songwriter membership accepted</h3><p>“Welcome to BMI” confirmed in Gmail this morning. Writer Account 551313942; agreement Jul 1, 2026 – Sep 30, 2028; territory The World. BMI affiliation can now be claimed in pitches.</p></article>
+      <article class="titem" data-ucat="company"><time>Nov 10, 2026</time><h3>Embassy Suites interview cancelled after booking</h3><p>Booked for Thu Nov 12, 9:15 AM, then cancelled 38 minutes later with no reason given. Corey’s order: find out why and reschedule. HR: 334-269-5055 · Ref #032153.</p></article>
+      <article class="titem" data-ucat="outreach"><time>Nov 10, 2026</time><h3>Backlog cleared: five Nov 5 reels identified</h3><p>Three are direct input for the drum-machine work — the M-VAVE FM-1’s free Firmware Hub (zp12 sampler, X0X drums), the 1970s Muson plug-in-module synth, and Behringer’s open-firmware Kick prototype. Two SRK plant reels logged to the one-a-month queue with no duplicates.</p></article>
+      <article class="titem" data-ucat="outreach"><time>Nov 10, 2026</time><h3>Email batch: 2 sent and verified, 6 drafts intact</h3><p>Port City Music Group and Village Green Records sent and read back exact. Six approval cards timed out — drafts unchanged in Drafts. T Baldwin was pulled: no verified contact route on file.</p></article>
+      <article class="titem" data-ucat="product"><time>Nov 9–10, 2026</time><h3>Tour Builder v10 verified live</h3><p>Questionnaire armed for first launch, Team Builder and pricing tools in, Daniel demo untouched at 105 entries, no checkout and nothing charged. The phone build question was answered honestly: a fullstack experience gets no public link, so the heart test runs in the browser.</p></article>
+      <article class="titem" data-ucat="outreach"><time>Nov 9, 2026</time><h3>Ian Besanceney approach draft ready</h3><p>Featured-dancer approach for @ian.besanceney is drafted (contact: ianreedsocial@gmail.com, from his bio). No fee offered — the draft asks his terms. Still open: which tour, Daniel or ZAU. Not sent Nov 10; it waits on Corey’s tap.</p></article>
+      <article class="titem" data-ucat="company"><time>Nov 7, 2026</time><h3>Galaxy of Stars: October cycle missed, next one targeted</h3><p>Corey did not win the October $2,500 grant (winner: Kali D., Owensville, IN). Next cycle is $3,500 with a Jan 31, 2027 deadline; Corey ordered the submission. It is blocked on a Galaxy of Stars login that is not in the vault yet.</p></article>
+      <article class="titem" data-ucat="company"><time>Nov 5, 2026</time><h3>Substack ordered — daily, run by Michelle</h3><p>Existing content gets filtered and released on a regular daily routine, starting with press releases, commercials, promos, and marketing materials.</p></article>
+      <article class="titem" data-ucat="company"><time>Nov 4, 2026</time><h3>EIN: Form SS-4 signed and faxed</h3><p>Fresh sole-proprietor EIN in Corey’s own name — no EIN had ever been issued before. The LLC gets its own EIN when the Alabama filing lands.</p></article>
+      <article class="titem" data-ucat="music"><time>Nov 4, 2026</time><h3>Daniel album credits locked and applied</h3><p>For <i>This Is Where I Stay</i>: lyrics by Corey Jones for Darkfunky Music; music by Gemini; executive produced by Corey Jones for Darkfunky Music; label CoJo Music. Applied verbatim to the tour experience’s Album section, both tour book PDFs, and the artwork book (p. 3) — all four verified.</p></article>
+      <article class="titem" data-ucat="product"><time>Oct 30, 2026</time><h3>SMX TV live — channels 101–105</h3><p>Kiran’s network build went live Oct 30. On Nov 9 Corey ordered the SMX TV experience onto the corporate site, a Roku version, and a download push.</p></article>
+      <article class="titem" data-ucat="company"><time>Oct 29, 2026</time><h3>“Experiences, not apps”</h3><p>Corey’s terminology ruling for all user-facing language: Digital Dolls, SMX TV, and the rest are experiences. The authenticated property name “Pearl App Suite” (#29) stays in the registry until he rules otherwise.</p></article>
+    </div>
+    <p class="empty" id="updateEmpty">Nothing in that lane right now.</p>
+  </section>
+
+  <!-- SENOJ LINKS -->
+  <section id="links">
+    <div class="sec-head"><h2 class="sec">SENOJ <i>links</i></h2></div>
+    <p class="sec-sub">The live public sites and the corporate social accounts — Facebook, Instagram, Threads, and YouTube — ready to tap, plus the divisions with no public site on record, which jump to their directory entries below, and the contact routes on file: HR for the interview, the library for the seed ask, and Ian’s email for the dancer approach.</p>
+    <div class="linkgrid">
+      <a class="linkrow" href="https://senojmediax.vercel.app" target="_blank" rel="noopener"><span><b>SENOJ Media X — corporate site</b><small>senojmediax.vercel.app · the digital division’s public home</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="https://senojmediax.vercel.app" target="_blank" rel="noopener"><span><b>SENOJ Media — parent company</b><small>No separate public site on record — the corporate site is its public home</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="https://smx-tv-senoj-media-x.vercel.app" target="_blank" rel="noopener"><span><b>SMX TV</b><small>smx-tv-senoj-media-x.vercel.app · channels 101–105</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="https://obsidian-senoj-media-x.vercel.app" target="_blank" rel="noopener"><span><b>Obsidian</b><small>obsidian-senoj-media-x.vercel.app · independent venture, off the corporate ledger</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="https://cojomusic.bandcamp.com" target="_blank" rel="noopener"><span><b>CoJo Music — Bandcamp</b><small>cojomusic.bandcamp.com · the label’s Bandcamp home</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="/apps/tour-builder/" target="_blank" rel="noopener"><span><b>Tour Builder — public showcase</b><small>Still serves the previous version until Corey re-shares the Nov 4 rebuild</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="/apps/tour-builder/" target="_blank" rel="noopener"><span><b>Tour Builder — website</b><small>The Tour Builder website</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="https://www.facebook.com/profile.php?id=61571897400244" target="_blank" rel="noopener"><span><b>Facebook — Senoj Media X page</b><small>facebook.com · the corporate page</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="https://www.instagram.com/coreyjones04071977" target="_blank" rel="noopener"><span><b>Instagram — @coreyjones04071977</b><small>instagram.com/coreyjones04071977</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="https://www.threads.com/@coreyjones04071977" target="_blank" rel="noopener"><span><b>Threads — @coreyjones04071977</b><small>threads.com/@coreyjones04071977</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="https://www.youtube.com/@corey7704" target="_blank" rel="noopener"><span><b>YouTube — @corey7704</b><small>youtube.com/@corey7704</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="https://senojmediax.rf.gd/x/" target="_blank" rel="noopener"><span><b>X — holder page</b><small>senojmediax.rf.gd/x</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="#dir-studios"><span><b>SENOJ Media X Studios</b><small>No public site on record — directory entry · ZAU · Wizards of Sound · Daniel · The Bottom</small></span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="linkrow" href="#dir-tech"><span><b>Senoj Technologies</b><small>No public site on record — directory entry · Jax · Digital Dolls · senoj3d</small></span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="linkrow" href="#dir-pearl"><span><b>Pearl Vision System</b><small>No public site on record — directory entry · Diamond Pro OS · Michelle is the interface</small></span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="linkrow" href="#dir-experiences"><span><b>The Experiences</b><small>No public site on record — directory entry · 32 properties · #27 Digital Dolls · #32 Tour Builder</small></span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="linkrow" href="tel:+13342695055"><span><b>Embassy Suites HR — 334-269-5055</b><small>Call · ask for HR · interview ref #032153</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="mailto:reference@mccpl.lib.al.us"><span><b>Montgomery City-County Public Library</b><small>reference@mccpl.lib.al.us · seed-giveaway ask is drafted</small></span><span class="arr" aria-hidden="true">↗</span></a>
+      <a class="linkrow" href="mailto:ianreedsocial@gmail.com"><span><b>Ian Besanceney</b><small>ianreedsocial@gmail.com · featured-dancer approach is drafted</small></span><span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <!-- SENOJ DIRECTORY -->
+  <section id="senoj">
+    <div class="sec-head"><h2 class="sec">SENOJ <i>directory</i></h2></div>
+    <p class="sec-sub">The company as it is structured — parent, divisions, and the experiences they run. Spelling is locked: S-E-N-O-J, and the company name is exactly “SENOJ Media X.”</p>
+    <div class="controls" role="group" aria-label="Filter directory">
+      <label class="search"><span class="hidden">Search directory</span><input id="dirSearch" type="search" placeholder="Search the company — try “music”, “TV”, “Pearl”…" autocomplete="off"></label>
+    </div>
+    <div class="dir" id="dirGrid">
+      <article class="drow" id="dir-media" data-text="senoj media parent company advertising agency publishing business">
+        <h3>SENOJ Media</h3><p class="lead">The parent company</p>
+        <p>Advertising agency, publishing, and all business functions sit here. Target on file: the #3 media agency in the River Region by 2027, bundling agency + SMX TV + production + the 321-track catalog for the sub-$5K small-business segment the incumbents price out.</p>
+        <div class="tags"><span class="pill">Parent entity</span><span class="pill">Agency</span><span class="pill">Publishing</span></div>
+      </article>
+      <article class="drow" id="dir-mediax" data-text="senoj media x digital division media smx tv studios">
+        <h3>SENOJ Media X</h3><p class="lead">The digital division</p>
+        <p>Provides all the media: SMX TV, the studio slate, social, and the digital experiences. Official mark: the red brush-stroke circle with black “Senoj Media” text and X; palette is hot red #ED1C24, black, white, with gold, purple, and teal accents.</p>
+        <div class="tags"><span class="pill">Digital division</span><span class="pill gold">Slogan: Your story, my story, our stories.</span></div>
+      </article>
+      <article class="drow" id="dir-cojo" data-text="cojo music elias label darkfunky catalog 321 tracks sync">
+        <h3>CoJo Music</h3><p class="lead">Elias · Head of CoJo Music &amp; A&amp;R</p>
+        <p>The label. One property holding the 321-track locked catalog (SMX-DF-001→321) and the Darkfunky artist brand. Sync push runs trailer houses and — first, by Corey’s order — local Montgomery / Alabama commercial productions.</p>
+        <div class="tags"><span class="pill">321 tracks</span><span class="pill">Darkfunky</span><span class="pill">Sync licensing</span></div>
+      </article>
+      <article class="drow" id="dir-smxtv" data-text="smx tv kiran television channels shows get free stuff">
+        <h3>SMX TV</h3><p class="lead">Kiran · Network Broadcast Architect</p>
+        <p>Live since Oct 30, 2026 on channels 101–105. Original slate: Clipper Crown (barbers), Tip Top: The Nail Crown, Busted: The Wig Show, Gump Town Runway, Hood Waters — plus GET FREE STUFF, where everything sent to Corey free gets showcased, with Corey himself as the endorser.</p>
+        <div class="tags"><span class="pill">CH 101–105</span><span class="pill">Original slate</span><span class="pill">GET FREE STUFF</span></div>
+      </article>
+      <article class="drow" id="dir-studios" data-text="senoj media x studios vanessa film wizards daniel zau productions">
+        <h3>SENOJ Media X Studios</h3><p class="lead">Vanessa · Division head</p>
+        <p>Both a diamond property and Vanessa’s division. Home of the story properties — ZAU Cosmic Canticle (Diamond 05), Wizards of Sound, Daniel, The Bottom — creative products the company makes. Concert and movie work on Wizards / Daniel stay strictly separate.</p>
+        <div class="tags"><span class="pill">Studios</span><span class="pill">Film &amp; series</span></div>
+      </article>
+      <article class="drow" id="dir-tech" data-text="senoj technologies jax tech websites digital dolls senoj3d">
+        <h3>Senoj Technologies</h3><p class="lead">Jax · Division head</p>
+        <p>All tech websites and experiences are Jax’s to monitor and maintain, with a daily health check. Jax’s bench built the first real Digital Dolls build (GREEN, Oct 17) and owns the in-house senoj3d pipeline — photo in, rigged textured mesh out.</p>
+        <div class="tags"><span class="pill">Tech</span><span class="pill">Daily health check</span></div>
+      </article>
+      <article class="drow" id="dir-pearl" data-text="pearl vision diamond pro os michelle interface voice digital dolls suite">
+        <h3>Pearl Vision System</h3><p class="lead">Sean “SSA” Vance · Sovereign System Architecture</p>
+        <p>Pearl device + agentic AI + sovereign world + Digital Dolls avatars. Diamond Pro OS is the voice-first operating system and Michelle is its interface; the Pearl App Suite carries five Pearl-native experiences: Digital Dolls, SMX TV, SENOJ Media, Obsidian, and Digital Matchbox Cars.</p>
+        <div class="tags"><span class="pill">Voice-first</span><span class="pill">Diamond Pro OS</span><span class="pill">Michelle = interface</span></div>
+      </article>
+      <article class="drow" id="dir-experiences" data-text="digital dolls tour builder experiences properties diamonds 27 32">
+        <h3>The Experiences</h3><p class="lead">32 properties · locked count</p>
+        <p>Digital Dolls (#27) — user-uploaded photos become rigged, interactable 3D dolls with full wardrobe and modifications; rigged mesh only, no splats. Tour Builder (#32) — the real-world tour-planning experience with five subscription tiers, which also plugs into the Mogul Simulator as a separate game module. A pearl is an idea; a diamond is the produced work.</p>
+        <div class="tags"><span class="pill">#27 Digital Dolls</span><span class="pill">#32 Tour Builder</span><span class="pill">32 locked</span></div>
+      </article>
+      <article class="drow" data-text="michelle market ingestion syndication maaiwm compliance bible">
+        <h3>Market Ingestion &amp; Syndication</h3><p class="lead">Michelle · Division lead</p>
+        <p>Michelle’s own division: taking in the market — research, signals, reels, targets — and syndicating SENOJ work back out through social, Substack, pitches, and placements, all passed through the MAAIWM compliance firewall first.</p>
+        <div class="tags"><span class="pill">Michelle’s lane</span><span class="pill">MAAIWM</span></div>
+      </article>
+      <article class="drow" data-text="sloane agency manager cfo hr legal money grants sponsorships">
+        <h3>Agency &amp; Money</h3><p class="lead">Sloane · Agency Manager / CFO / HR</p>
+        <p>Sloane controls HR, legal, and education, owns the money strategy, and runs all sponsorship and free-merchandise pursuits — in-kind or free only, pitched on projected reach at full launch. Grants stay parked until the LLC is filed.</p>
+        <div class="tags"><span class="pill">CFO</span><span class="pill">HR</span><span class="pill">Sponsorships</span></div>
+      </article>
+    </div>
+    <p class="empty" id="dirEmpty">No part of the company matches that search.</p>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="sec-head"><h2 class="sec">Team <i>lanes</i></h2></div>
+    <p class="sec-sub">The SENOJ Team Room — division heads and the sales team. Lanes execute without routine taps; they interrupt only for blocked items: money decisions, company-Bible changes, and new ventures.</p>
+    <div class="team">
+      <div class="person"><b>Michelle</b><span>Chief of staff · Market Ingestion &amp; Syndication</span><p>Runs the hub: research, drafts, social, Substack, verification, and follow-through across every lane.</p></div>
+      <div class="person"><b>Jax</b><span>Senoj Technologies</span><p>Tech websites and experiences — daily health check; content changes come back to Corey for the tap. Owns Digital Dolls and senoj3d.</p></div>
+      <div class="person"><b>Sloane</b><span>Agency Manager / CFO · HR</span><p>Money strategy, legalization run, grants, sponsorships, and the local buzz push across the River Region.</p></div>
+      <div class="person"><b>Elias</b><span>CoJo Music · A&amp;R</span><p>The sync operation — full autonomy on the trailer-house pitch run; local commercial angle first. Owns the $100K sync goal.</p></div>
+      <div class="person"><b>Vanessa</b><span>SENOJ Media X Studios</span><p>The studio slate — Wizards of Sound, Daniel, and the Obsidian-lane design work including The Midnight Docket.</p></div>
+      <div class="person"><b>Sean “SSA” Vance</b><span>Sovereign System Architecture</span><p>Pearl hardware and OS integration — Diamond Pro voice-first intent and the Pearl Vision System.</p></div>
+      <div class="person"><b>Kiran</b><span>Network Broadcast Architect</span><p>SMX TV — network live on channels 101–105; corporate-site experience, Roku version, and download push ordered Nov 9.</p></div>
+      <div class="person"><b>Mara · Deacon · Juno · Emery</b><span>SMX TV Sales Team</span><p>Under Sloane: Mara leads network sales, Deacon owns sponsorships (38-target Montgomery prospect list), Juno builds the marketing and pitch kits, Emery runs partnerships.</p></div>
+      <div class="person"><b>Wanda Jones</b><span>Consultant</span><p>Corey’s mother and a consultant / technical consultant to SENOJ Media X.</p></div>
+    </div>
+  </section>
+
+  <!-- BRIEF BUILDER -->
+  <section id="brief">
+    <div class="brief">
+      <h2>Build today’s brief</h2>
+      <p>Pick the blocks, and the hub writes them up as one clean brief you can copy or download — for the Team Room, a note, or your own record.</p>
+      <div class="brief-items" role="group" aria-label="Brief blocks">
+        <button class="chipbtn" data-brief="now" aria-pressed="true">Needs attention now</button>
+        <button class="chipbtn" data-brief="bmi" aria-pressed="true">BMI &amp; EIN status</button>
+        <button class="chipbtn" data-brief="updates" aria-pressed="false">Latest updates</button>
+        <button class="chipbtn" data-brief="directory" aria-pressed="false">SENOJ directory</button>
+        <button class="chipbtn" data-brief="rules" aria-pressed="false">Standing rules</button>
+      </div>
+      <textarea id="briefOut" readonly aria-label="Generated brief"></textarea>
+      <div class="actions">
+        <button class="btn btn-red" id="copyBtn" type="button">Copy brief</button>
+        <button class="btn btn-ghost" id="dlBtn" type="button">Download .txt</button>
+      </div>
+      <p class="statusline" id="briefStatus" role="status"></p>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>Michelle — Work Hub</b> · Snapshot built Tue, Nov 10, 2026. Figures and statuses are as verified on that date.</span>
+    <span>SENOJ Media X · “Your story, my story, our stories.”</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  // --- generic filter helper ---
+  function wireChips(attr, pressedVal, apply){
+    var chips = Array.prototype.slice.call(document.querySelectorAll("["+attr+"]"));
+    chips.forEach(function(ch){
+      ch.addEventListener("click", function(){
+        chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+        ch.setAttribute("aria-pressed","true");
+        apply(ch.getAttribute(attr));
+      });
+    });
+  }
+  // --- Tools ---
+  var toolFilter = "all", toolQuery = "";
+  function applyTools(){
+    var cards = document.querySelectorAll("#toolGrid .card"), shown = 0;
+    cards.forEach(function(card){
+      var okCat = (toolFilter==="all" || card.getAttribute("data-cat")===toolFilter);
+      var hay = (card.textContent + " " + (card.getAttribute("data-text")||"")).toLowerCase();
+      var okQ = (!toolQuery || hay.indexOf(toolQuery) !== -1);
+      var show = okCat && okQ;
+      card.classList.toggle("hidden", !show);
+      if(show) shown++;
+    });
+    document.getElementById("toolEmpty").style.display = shown ? "none" : "block";
+  }
+  wireChips("data-tfilter", null, function(v){ toolFilter = v; applyTools(); });
+  document.getElementById("toolSearch").addEventListener("input", function(e){
+    toolQuery = e.target.value.trim().toLowerCase(); applyTools();
+  });
+  // --- Updates ---
+  var uFilter = "all";
+  function applyUpdates(){
+    var items = document.querySelectorAll("#timeline .titem"), shown = 0;
+    items.forEach(function(it){
+      var show = (uFilter==="all" || it.getAttribute("data-ucat")===uFilter);
+      it.classList.toggle("hidden", !show);
+      if(show) shown++;
+    });
+    document.getElementById("updateEmpty").style.display = shown ? "none" : "block";
+  }
+  wireChips("data-ufilter", null, function(v){ uFilter = v; applyUpdates(); });
+  // --- Directory ---
+  document.getElementById("dirSearch").addEventListener("input", function(e){
+    var q = e.target.value.trim().toLowerCase(), shown = 0;
+    document.querySelectorAll("#dirGrid .drow").forEach(function(row){
+      var hay = (row.textContent + " " + (row.getAttribute("data-text")||"")).toLowerCase();
+      var show = (!q || hay.indexOf(q) !== -1);
+      row.classList.toggle("hidden", !show);
+      if(show) shown++;
+    });
+    document.getElementById("dirEmpty").style.display = shown ? "none" : "block";
+  });
+  // --- Brief builder ---
+  var BLOCKS = {
+    now: "NEEDS ATTENTION NOW\n1. Embassy Suites interview — find out why it was cancelled and reschedule. HR: 334-269-5055. Ref #032153. Was Thu Nov 12, 9:15 AM, 300 Tallapoosa St.\n2. Six email drafts + the library seed ask wait on Corey's tap (Serato, Predatory Plants, Ian Besanceney, Crucial, Bank Robber, Really Slow Motion).\n3. Legalization amounts are Corey's call: LLC $236 / copyrights $195 / publisher $175 now vs $250 after LLC.",
+    bmi: "BMI & EIN STATUS\n- BMI songwriter membership ACCEPTED Nov 10, 2026. Writer Account 551313942. Agreement Jul 1, 2026 - Sep 30, 2028. Territory: The World.\n- Next: BMI Online Services sign-up; IPI appears there within 5 business days; then works registration for the 321-track catalog.\n- EIN: Form SS-4 signed and faxed Nov 4, 2026. Awaiting number (return-fax presence still to confirm). Unlocks Verizon R4R $5,000 (closes Nov 15, 2026), then the LLC filing.",
+    updates: "LATEST UPDATES\n- Nov 10: Backlog cleared — five Nov 5 reels identified; email batch: 2 sent and verified, 6 drafts intact.\n- Nov 9-10: Tour Builder v10 verified live (questionnaire, Team Builder, pricing tools; Daniel demo untouched at 105 entries).\n- Nov 9: Ian Besanceney featured-dancer approach drafted — awaiting Corey's tap and the Daniel-vs-ZAU call.\n- Nov 7: Galaxy of Stars next cycle is $3,500, deadline Jan 31, 2027 — submission blocked on Corey's login.\n- Nov 5: Daily Substack ordered, run by Michelle.",
+    directory: "SENOJ DIRECTORY\n- SENOJ Media — parent company: advertising agency, publishing, all business functions.\n- SENOJ Media X — digital division. Slogan: \"Your story, my story, our stories.\"\n- CoJo Music (Elias) — label; 321 locked tracks; Darkfunky.\n- SMX TV (Kiran) — live, channels 101-105.\n- Senoj Technologies (Jax) — tech, Digital Dolls, senoj3d.\n- SENOJ Media X Studios (Vanessa) — ZAU, Wizards of Sound, Daniel, The Bottom.\n- Sovereign System Architecture (Sean) — Pearl Vision System, Diamond Pro OS; Michelle is the interface.\n- Property count: 32, locked.",
+    rules: "STANDING RULES\n- Company name is exactly \"SENOJ Media X\" — no periods, no variations. Label: CoJo Music (never with a K). Artist: Darkfunky (one word).\n- Zero typos in anything outbound; verify subject and body byte-for-byte.\n- User-facing language: experiences, not apps.\n- Sponsorships: in-kind or free only; pitch projected reach at full launch, never current counts.\n- Nothing is charged anywhere until a payment route exists and Corey says so.\n- Michelle's voice never changes accent; if it does, regenerate."
+  };
+  var order = ["now","bmi","updates","directory","rules"];
+  var briefBtns = Array.prototype.slice.call(document.querySelectorAll("[data-brief]"));
+  function renderBrief(){
+    var parts = ["MICHELLE — DAY BRIEF", "Tuesday, November 10, 2026 · Montgomery, AL (America/Chicago)", ""];
+    order.forEach(function(k){
+      var btn = briefBtns.filter(function(b){ return b.getAttribute("data-brief")===k; })[0];
+      if(btn && btn.getAttribute("aria-pressed")==="true"){ parts.push(BLOCKS[k], ""); }
+    });
+    if(parts.length <= 3) parts.push("(No blocks selected — pick at least one above.)");
+    document.getElementById("briefOut").value = parts.join("\n").trim();
+  }
+  briefBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")==="true" ? "false" : "true");
+      renderBrief();
+      document.getElementById("briefStatus").textContent = "";
+    });
+  });
+  renderBrief();
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var ta = document.getElementById("briefOut"), st = document.getElementById("briefStatus");
+    function done(){ st.textContent = "Brief copied — ready to paste."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); });
+    } else { ta.select(); document.execCommand("copy"); done(); }
+  });
+  document.getElementById("dlBtn").addEventListener("click", function(){
+    var blob = new Blob([document.getElementById("briefOut").value], {type:"text/plain"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "michelle-day-brief-2026-11-10.txt";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    document.getElementById("briefStatus").textContent = "Brief downloaded as a text file.";
+  });
+  applyTools(); applyUpdates();
+})();
+</script>
+</body>
+</html>
